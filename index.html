@@ -11,6 +11,8 @@
 <meta property="og:url" content="https://hausline.mx/">
 <meta property="og:type" content="website">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
@@ -78,7 +80,14 @@ h3{font-family:var(--serif);font-weight:400;letter-spacing:-.012em;line-height:1
 .nav ul a{text-decoration:none;font-size:15px;font-weight:400;letter-spacing:.04em;opacity:.86;position:relative;padding:6px 0}
 .nav ul a:hover,.nav ul a.cur{opacity:1}
 .nav ul a.cur::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor}
-.nav .btn{justify-self:end;min-height:42px;padding:0 18px;font-size:14px;background:transparent;border-color:rgba(255,255,255,.5);color:#fff}
+.nav-r{justify-self:end;display:flex;align-items:center;gap:clamp(12px,1.6vw,22px)}
+.lang{display:flex;align-items:center;font:500 12px/1 var(--sans);letter-spacing:.14em}
+.lang button{background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer;padding:8px 7px;opacity:.55;transition:opacity .3s}
+.lang button+button{border-left:1px solid currentColor;border-left-color:rgba(127,140,155,.6)}
+.lang button:hover{opacity:.9}.lang button[aria-pressed="true"]{opacity:1}
+.nav .btn .s{display:none}
+@media(max-width:560px){.nav .btn .l{display:none}.nav .btn .s{display:inline}}
+.nav .btn{min-height:42px;padding:0 18px;font-size:14px;background:transparent;border-color:rgba(255,255,255,.5);color:#fff}
 .nav .btn:hover{background:#fff;color:var(--navy)}
 .nav.solid{background:rgba(255,255,255,.95);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--ink);box-shadow:0 1px 0 var(--rule)}
 .nav.solid .in{min-height:72px}
@@ -282,7 +291,10 @@ footer .legal{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space
       <li><a href="#enfoque">Enfoque</a></li>
       <li><a href="#contacto">Contacto</a></li>
     </ul>
-    <a class="btn" href="#contacto">Hablemos de tu patrimonio</a>
+    <div class="nav-r">
+      <div class="lang" role="group" aria-label="Idioma"><button type="button" data-lang="es" aria-pressed="true">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+      <a class="btn" href="#contacto"><span class="l">Hablemos de tu patrimonio</span><span class="s">Hablemos</span></a>
+    </div>
   </div>
 </header>
 
@@ -429,6 +441,32 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const hasG=!!(window.gsap&&window.ScrollTrigger);
 if(hasG)gsap.registerPlugin(ScrollTrigger);
 const NAVY='#1D3450',RED='#F54748',SLATE='#5C646F';
+/* ---------- Idioma: español / inglés ---------- */
+const EN={"Propuesta": "Proposition", "Servicios": "Services", "Enfoque": "Approach", "Contacto": "Contact", "Hablemos de tu patrimonio": "Let’s talk about your wealth", "Hablemos": "Let’s talk", "Patrimonio inmobiliario,": "Real estate wealth,", "con estrategia": "with strategy", "Construimos, optimizamos y gestionamos el patrimonio inmobiliario de personas, familias e inversionistas, bajo una sola dirección.": "We build, optimize and manage the real estate wealth of individuals, families and investors, under a single direction.", "Cómo trabajamos": "How we work", "Construir": "Build", "Optimizar": "Optimize", "Gestionar": "Manage", "Horizonte patrimonial": "Wealth horizon", "HORIZONTE PATRIMONIAL": "WEALTH HORIZON", "Tener propiedades no es lo mismo": "Owning property is not the same", "que tener una estrategia patrimonial.": "as having a wealth strategy.", "Cada decisión patrimonial toca cinco frentes. Hoy suelen resolverse por separado, cada uno con su propio especialista. Hausline los coordina bajo una sola estrategia: la tuya.": "Every wealth decision touches five fronts. Today they are usually handled separately, each by its own specialist. Hausline coordinates them under a single strategy: yours.", "Hoy": "Today", "Piezas desconectadas.": "Disconnected pieces.", "Con Hausline": "With Hausline", "Una sola dirección.": "One direction.", "Sin una estrategia común": "No common strategy", "Tu estrategia patrimonial": "Your wealth strategy", "Criterio": "Judgment", "Definir qué hacer, por qué y cuándo.": "Deciding what to do, why and when.", "Capital": "Capital", "Financiar cada decisión con la estructura adecuada.": "Financing each decision with the right structure.", "Certeza jurídica": "Legal certainty", "Proteger cada operación y tu patrimonio.": "Protecting every transaction and your wealth.", "Comercialización": "Transactions", "Comprar, rentar o vender en el momento adecuado.": "Buying, leasing or selling at the right time.", "Ejecución": "Execution", "Llevar lo acordado a la realidad.": "Turning what we agree on into reality.", "Tres formas de empezar.": "Three ways to begin.", "Partimos de lo que tienes.": "We start from what you have.", "Cada servicio parte de tu punto de inicio y responde a la misma estrategia patrimonial.": "Each service starts from where you are and answers to the same wealth strategy.", "Tengo capital": "I have capital", "Construcción patrimonial": "Wealth building", "Evaluamos alternativas, estructuramos un plan de inversión y coordinamos la búsqueda, selección y adquisición de inmuebles.": "We evaluate alternatives, structure an investment plan and coordinate the search, selection and acquisition of properties.", "Un plan de inversión y activos seleccionados": "An investment plan and selected assets", "Opcional": "Optional", "Tengo propiedades": "I have properties", "Optimización patrimonial": "Wealth optimization", "Evaluamos el desempeño y la situación jurídica de tus inmuebles, identificamos mejoras y coordinamos las decisiones acordadas.": "We assess the performance and legal standing of your properties, identify improvements and coordinate the decisions we agree on.", "Un plan de optimización de tu portafolio": "An optimization plan for your portfolio", "Tengo un inmueble": "I have a property", "Renta y administración": "Leasing and management", "Coordinamos colocación, arrendamiento, cobranza, mantenimiento y seguimiento de tu inmueble.": "We coordinate marketing, leasing, rent collection, maintenance and follow-up for your property.", "Tu inmueble rentado, administrado y con seguimiento": "Your property leased, managed and monitored", "Incluida": "Included", "Qué buscamos entregar": "What we aim to deliver", "Administración": "Management", "De la intención a la realidad.": "From intention to reality.", "Cuatro preguntas guían cada decisión.": "Four questions guide every decision.", "El horizonte lo defines tú. Nosotros trazamos la ruta, la documentamos y la revisamos contigo en cada etapa.": "You define the horizon. We chart the course, document it and review it with you at every stage.", "Entendimiento": "Understanding", "¿Cuál es tu situación patrimonial actual?": "What is your current wealth position?", "Una lectura integral de tus activos, recursos y objetivos.": "A complete reading of your assets, resources and goals.", "Estrategia": "Strategy", "¿Qué quieres lograr con tu patrimonio?": "What do you want your wealth to achieve?", "Un horizonte definido, con sus oportunidades y riesgos.": "A defined horizon, with its opportunities and risks.", "Plan": "Plan", "¿Qué decisiones necesitamos tomar?": "Which decisions do we need to make?", "Un plan concreto: qué hacer, por qué y con qué recursos.": "A concrete plan: what to do, why and with which resources.", "Ejecución y seguimiento": "Execution and follow-up", "¿Cómo llevamos esas decisiones a la realidad?": "How do we turn those decisions into reality?", "Una estrategia en operación, evaluada para continuar, ajustar o salir.": "A strategy in operation, assessed to continue, adjust or exit.", "Tú conservas la decisión.": "You keep the decision.", "Nosotros coordinamos lo acordado.": "We coordinate what we agree on.", "años en el mercado inmobiliario": "years in the real estate market", "Perspectiva": "Perspective", "Decidimos con calma y con horizonte. Pensamos en lo que tu patrimonio será dentro de muchos años, no solo en la próxima operación.": "We decide calmly and with a long horizon. We think about what your wealth will be many years from now, not only about the next transaction.", "Compromiso": "Commitment", "Respondemos por lo que recomendamos y te hablamos con franqueza, también de los riesgos.": "We stand behind what we recommend and speak to you frankly, including about the risks.", "Transparencia": "Transparency", "Lo que acordamos queda explicado y por escrito. Tu patrimonio, siempre a la vista.": "What we agree on is explained and put in writing. Your wealth, always in view.", "Construimos hacia lo que quieres lograr": "We build toward what you want to achieve", "Cuéntanos tu situación y agendamos una primera conversación.": "Tell us about your situation and we will schedule a first conversation.", "Nombre": "Name", "Correo o teléfono": "Email or phone", "¿Con qué cuentas hoy?": "What do you have today?", "Elige una opción": "Choose an option", "Capital disponible": "Available capital", "Propiedades": "Properties", "Un inmueble para rentar": "A property to lease", "Aún no lo sé": "I’m not sure yet", "Mensaje (opcional)": "Message (optional)", "He leído el": "I have read the", "aviso de privacidad": "privacy notice (in Spanish)", "y acepto el tratamiento de mis datos, incluidos los patrimoniales que comparta.": "and consent to the processing of my data, including any property and financial information I share.", "Enviar por WhatsApp": "Send via WhatsApp", "¿Prefieres correo?": "Prefer email?", "Abrimos WhatsApp con tu mensaje listo. Envíalo y te contactaremos para agendar la conversación.": "We opened WhatsApp with your message ready. Send it and we will contact you to schedule the conversation.", "¿No se abrió? Escríbenos a": "Didn’t open? Write to us at", "o a": "or at", "Construimos, optimizamos y gestionamos patrimonio inmobiliario, bajo una sola dirección.": "We build, optimize and manage real estate wealth, under a single direction.", "Sitio": "Site", "Aviso de privacidad": "Privacy notice (Spanish)", "Estrategia y gestión patrimonial inmobiliaria.": "Real estate wealth strategy and management.", "Hausline, inicio": "Hausline, home", "Comparar": "Compare", "Pie": "Footer", "Idioma": "Language", "Las cinco dimensiones de una decisión patrimonial": "The five dimensions of a wealth decision", "Tengo capital: Construcción patrimonial": "I have capital: Wealth building", "Tengo propiedades: Optimización patrimonial": "I have properties: Wealth optimization", "Tengo un inmueble: Renta y administración": "I have a property: Leasing and management"};
+let lang='es';
+const ES_TITLE=document.title;
+function tr(root){
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  let n;while((n=w.nextNode())){
+    if(n.__es===undefined)n.__es=n.nodeValue;
+    const raw=n.__es,k=raw.trim();if(!k)continue;
+    n.nodeValue=(lang==='en'&&EN[k]!==undefined)?raw.replace(k,EN[k]):raw;
+  }
+  root.querySelectorAll('[aria-label]').forEach(el=>{
+    if(el.dataset.esLabel===undefined)el.dataset.esLabel=el.getAttribute('aria-label');
+    const k=el.dataset.esLabel;el.setAttribute('aria-label',(lang==='en'&&EN[k]!==undefined)?EN[k]:k);
+  });
+}
+function setLang(l,save){
+  lang=l==='en'?'en':'es';
+  document.documentElement.lang=lang;
+  tr(document.body);
+  document.title=lang==='en'?'Hausline · Wealth with direction':ES_TITLE;
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+  if(save)try{localStorage.setItem('hl-lang',lang)}catch(e){}
+  if(window.ScrollTrigger)ScrollTrigger.refresh();
+}
+
 
 /* ---------- Compás de la portada ---------- */
 (()=>{
@@ -527,6 +565,7 @@ function drawTrack(){
   t+=`<rect x="${end-8}" y="${y-22}" width="14" height="20" fill="${RED}"/><text x="${end-18}" y="${y-8}" text-anchor="end" font-family="Inter, Arial" font-size="10.5" font-weight="500" letter-spacing="2.4" fill="${NAVY}">HORIZONTE PATRIMONIAL</text>`;
   t+=`<g id="boatPos" transform="translate(${xs[0]} ${y})">${boat}</g>`;
   track.innerHTML=t;
+  if(lang==='en')tr(track);
   if(boatTween){boatTween.scrollTrigger&&boatTween.scrollTrigger.kill();boatTween.kill();boatTween=null}
   const from=xs[0],to=end-230;
   const place=x=>{document.getElementById('boatPos').setAttribute('transform',`translate(${x} ${y})`);document.getElementById('wake').setAttribute('stroke-dashoffset',end-x)};
@@ -563,13 +602,19 @@ form.addEventListener('submit',e=>{
   e.preventDefault();
   const n=document.getElementById('f-nombre'),c=document.getElementById('f-contacto'),a=document.getElementById('f-aviso'),k=document.getElementById('f-caso'),m=document.getElementById('f-msg');
   for(const f of [n,c,a]){if(!f.checkValidity()){f.reportValidity();return}}
-  const lines=['Hola, Hausline. Me gustaría hablar de mi patrimonio.','','Nombre: '+n.value.trim(),'Contacto: '+c.value.trim()];
-  if(k.value)lines.push('Cuento con: '+k.options[k.selectedIndex].text);
-  if(m.value.trim())lines.push('Mensaje: '+m.value.trim());
+  const E=lang==='en';
+  const lines=[E?'Hello, Hausline. I would like to talk about my wealth.':'Hola, Hausline. Me gustaría hablar de mi patrimonio.','',(E?'Name: ':'Nombre: ')+n.value.trim(),(E?'Contact: ':'Contacto: ')+c.value.trim()];
+  if(k.value)lines.push((E?'I have: ':'Cuento con: ')+k.options[k.selectedIndex].text);
+  if(m.value.trim())lines.push((E?'Message: ':'Mensaje: ')+m.value.trim());
   window.open('https://wa.me/528110346584?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener');
-  document.getElementById('done-t').textContent='Gracias, '+n.value.trim()+'.';
+  document.getElementById('done-t').textContent=(E?'Thank you, ':'Gracias, ')+n.value.trim()+'.';
   form.classList.add('sent');
 });
+
+/* ---------- Idioma: arranque ---------- */
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang,true)));
+{let l=new URLSearchParams(location.search).get('lang');if(!l)try{l=localStorage.getItem('hl-lang')}catch(e){}
+ if(l==='en')setLang('en',false);}
 }
 </script>
 </body>
