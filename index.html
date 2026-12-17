@@ -238,6 +238,7 @@ select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 textarea{min-height:64px;resize:vertical;padding-top:6px}
 input:focus,select:focus,textarea:focus{outline:none;border-bottom-color:var(--navy)}
 .check{display:flex;gap:12px;align-items:flex-start;font-size:13.5px}
+.check a{color:var(--navy)}
 .check input{width:20px;height:20px;min-height:0;flex:none;margin:0;-webkit-appearance:auto;appearance:auto;accent-color:var(--navy)}
 form .btn{justify-content:space-between;width:100%}
 form .alt{font-size:13.5px;color:var(--mute);margin-top:-4px}
@@ -264,6 +265,7 @@ footer nav,footer .contact{display:grid;gap:8px;align-content:start;font-size:15
 footer nav a,footer .contact a{text-decoration:none;color:inherit}
 footer nav a:hover,footer .contact a:hover{color:var(--navy)}
 .pend{border-bottom:1px dashed currentColor;justify-self:start}
+footer .legal a{color:inherit}
 footer .legal{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:24px;padding-top:18px;border-top:1px solid var(--rule);font-size:12px;color:#8B98A6}
 @media(max-width:760px){footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .brand{grid-column:1/-1}}
 @media (prefers-reduced-motion:reduce){.svc,.svc .more,.svc img,.svc video,.q,.btn{transition:none}}
@@ -399,7 +401,7 @@ footer .legal{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space
           </select>
         </label>
         <label for="f-msg">Mensaje (opcional)<textarea id="f-msg" name="mensaje"></textarea></label>
-        <label class="check" for="f-aviso"><input type="checkbox" id="f-aviso" required> Acepto el aviso de privacidad.</label>
+        <label class="check" for="f-aviso"><input type="checkbox" id="f-aviso" required> <span>He leído el <a href="aviso-de-privacidad.html" target="_blank" rel="noopener">aviso de privacidad</a> y acepto el tratamiento de mis datos, incluidos los patrimoniales que comparta.</span></label>
         <button class="btn b-navy" type="submit">Enviar por WhatsApp <span class="arr">→</span></button>
         <p class="alt">¿Prefieres correo? <a href="mailto:contacto@hausline.mx">contacto@hausline.mx</a></p>
       </div>
@@ -415,7 +417,7 @@ footer .legal{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space
     <div class="brand"><img src="media/hausline.png" alt="Hausline"><p>Construimos, optimizamos y gestionamos patrimonio inmobiliario, bajo una sola dirección.</p></div>
     <nav aria-label="Pie"><span class="k">Sitio</span><a href="#valor">Propuesta</a><a href="#servicios">Servicios</a><a href="#enfoque">Enfoque</a><a href="#contacto">Contacto</a></nav>
     <div class="contact"><span class="k">Contacto</span><a href="mailto:contacto@hausline.mx">contacto@hausline.mx</a><a href="https://wa.me/528110346584" target="_blank" rel="noopener">WhatsApp +52 81 1034 6584</a><span>Monterrey, Nuevo León</span></div>
-    <div class="legal"><span>© 2026 Hausline · <span class="pend">Aviso de privacidad</span></span><span>Estrategia y gestión patrimonial inmobiliaria.</span></div>
+    <div class="legal"><span>© 2026 Hausline · <a href="aviso-de-privacidad.html">Aviso de privacidad</a></span><span>Estrategia y gestión patrimonial inmobiliaria.</span></div>
   </div>
 </footer>
 
